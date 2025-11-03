@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "category": "business",
+  "description": "SME Briefer workflow: fetch local business news then summarize into a short daily brief",
+  "id": "SMEBrief_v1",
+  "long_description": "Orchestrates fetcher and summarizer agents to create a daily SME brief.",
+  "name": "sme_brief_workflow",
+  "nodes": [
+    {
+      "id": "fetcher_agent",
+      "name": "fetcher agent",
+      "parameters": { "country": "za", "query": "small business OR SME OR entrepreneur" },
+      "position": [200, -100],
+      "type": "a2a/mastra-a2a-node",
+      "typeVersion": 1,
+      "url": "https://<YOUR_DEPLOY_URL>/a2a/fetcher"
+    },
+    {
+      "id": "summarizer_agent",
+      "name": "summarizer agent",
+      "parameters": {},
+      "position": [400, -100],
+      "type": "a2a/mastra-a2a-node",
+      "typeVersion": 1,
+      "url": "https://<YOUR_DEPLOY_URL>/a2a/summarizer"
+    }
+  ],
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "short_description": "Daily SME Brief"
+}
